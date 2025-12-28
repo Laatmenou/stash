@@ -340,6 +340,21 @@ func (qb *sceneFilterHandler) isMissingCriterionHandler(isMissing *string) crite
 			case "performers":
 				sceneRepository.performers.join(f, "performers_join", "scenes.id")
 				f.addWhere("performers_join.scene_id IS NULL")
+			case "performers_male":
+				sceneRepository.performers.join(f, "performers_join", "scenes.id")
+				f.addLeftJoin(performerTable, "performers_gender",
+					"performers_gender.id = performers_join.performer_id AND performers_gender.gender = 'MALE'")
+				f.addWhere("performers_gender.id IS NULL")
+			case "performers_female":
+				sceneRepository.performers.join(f, "performers_join", "scenes.id")
+				f.addLeftJoin(performerTable, "performers_gender",
+					"performers_gender.id = performers_join.performer_id AND performers_gender.gender = 'FEMALE'")
+				f.addWhere("performers_gender.id IS NULL")
+			case "performers_other":
+				sceneRepository.performers.join(f, "performers_join", "scenes.id")
+				f.addLeftJoin(performerTable, "performers_gender",
+					"performers_gender.id = performers_join.performer_id AND performers_gender.gender IN ('TRANSGENDER_MALE', 'TRANSGENDER_FEMALE', 'INTERSEX', 'NON_BINARY')")
+				f.addWhere("performers_gender.id IS NULL")
 			case "date":
 				f.addWhere(`scenes.date IS NULL OR scenes.date IS ""`)
 			case "tags":

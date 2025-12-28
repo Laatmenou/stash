@@ -34,6 +34,9 @@ export const SceneIsMissingCriterionOption = new IsMissingCriterionOption(
     "studio",
     "group",
     "performers",
+    "performers_male",
+    "performers_female",
+    "performers_other",
     "tags",
     "stash_id",
   ]
